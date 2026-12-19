@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Askwise — Live fact assistant</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="FAQ library">
+        <a class="brand" href="#" aria-label="Askwise home">
+          <span class="brand-mark" aria-hidden="true">a</span>
+          <span>askwise</span>
+        </a>
+
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow">YOUR KNOWLEDGE BASE</p>
+            <h1>FAQ library</h1>
+          </div>
+          <button class="icon-button add-button" id="open-faq-form" type="button" aria-label="Add an FAQ" title="Add an FAQ">+</button>
+        </div>
+        <p class="sidebar-description">Save useful FAQ notes and search their questions against live sources.</p>
+
+        <div class="faq-count"><span id="faq-count">0</span> saved questions</div>
+        <ul class="faq-list" id="faq-list" aria-label="Saved questions"></ul>
+
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p><strong>Live search, visible sources.</strong><br>Chat results link to English Wikipedia articles.</p>
+        </div>
+      </aside>
+
+      <section class="workspace" aria-label="Chat with your FAQ assistant">
+        <header class="topbar">
+          <div class="assistant-identity">
+            <div class="avatar" aria-hidden="true"><span>✳</span></div>
+            <div>
+              <h2>Live fact assistant</h2>
+              <p><span class="online-dot"></span> Searches Wikipedia live</p>
+            </div>
+          </div>
+          <button class="clear-button" id="clear-chat" type="button">Clear chat</button>
+        </header>
+
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-content" id="chat-messages" aria-live="polite" aria-relevant="additions"></div>
+        </div>
+
+        <div class="composer-area">
+          <div class="suggestions" id="suggestions" aria-label="Suggested questions"></div>
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message-input">Ask a question</label>
+            <input id="message-input" name="message" type="text" maxlength="300" placeholder="Ask a question to search English Wikipedia..." autocomplete="off" required>
+            <button type="submit" aria-label="Send message">
+              <span>Send</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 10h13M10 4l6 6-6 6"></path></svg>
+            </button>
+          </form>
+          <p class="privacy-note">Questions are sent to English Wikipedia. Check article references for critical or current facts.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="faq-dialog" id="faq-dialog" aria-labelledby="dialog-title">
+      <form id="faq-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">KNOWLEDGE BASE</p>
+            <h2 id="dialog-title">Add a new FAQ</h2>
+          </div>
+          <button class="icon-button close-button" type="button" id="close-faq-form" aria-label="Close">×</button>
+        </div>
+        <p class="dialog-description">Save a question and answer in your local FAQ library. Chat replies are searched live and linked to their sources.</p>
+        <label for="faq-question">Question</label>
+        <input id="faq-question" name="question" type="text" maxlength="180" placeholder="e.g. How long does shipping take?" required>
+        <label for="faq-answer">Answer</label>
+        <textarea id="faq-answer" name="answer" rows="4" maxlength="700" placeholder="Write a clear, helpful answer..." required></textarea>
+        <p class="form-error" id="faq-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="cancel-button" type="button" id="cancel-faq-form">Cancel</button>
+          <button class="save-button" type="submit">Save FAQ <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
